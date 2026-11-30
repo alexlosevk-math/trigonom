@@ -1,0 +1,89 @@
+/* Тригонометрия: то, чего нет в стилях основного сайта */
+
+/* чертежи */
+.figbox { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 8px; max-width: 460px; }
+.task .figbox { margin-top: 10px; max-width: 380px; }
+.figbox .geo { display: block; width: 100%; height: auto; }
+.figbox--lab, .figbox--board { max-width: none; }
+.figbox--small { max-width: 420px; }
+.figbox--square { max-width: 420px; justify-self: center; width: 100%; }
+.figbox--grid { max-width: 300px; }
+.figcap { font-size: 14px; text-align: center; padding-top: 4px; }
+.geo--board { touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.geo--board:focus-visible { outline: 2px solid var(--purple); border-radius: 12px; }
+.card-lite { display: flex; flex-direction: column; gap: 10px; background: var(--panel-2); border-radius: 18px; padding: 14px; }
+.card-lite .figbox { max-width: none; }
+
+/* формулы и таблицы */
+.formula-bar .m { font-size: 30px; }
+.vtable--trig th, .vtable--trig td { min-width: 70px; padding: 8px 10px; }
+.vtable--trig .m { font-size: 18px; }
+.vtable--show td { background: var(--bg); }
+.vtable td.is-bad { background: rgba(226, 52, 104, 0.1); }
+.vtable td.is-ok { background: rgba(23, 163, 74, 0.1); }
+.cell-in { width: 84px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font: 600 16px var(--body); color: var(--text); text-align: center; outline: none; }
+.cell-in:focus { border-color: var(--yellow); }
+.readout--wide { grid-template-columns: 1fr; }
+.readout .hl-box { background: color-mix(in srgb, var(--cyan) 10%, #fff); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--purple); }
+
+/* полоска sin² + cos² */
+.sqbar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); font-weight: 800; font-size: 13px; }
+.sqbar span { display: grid; place-items: center; overflow: hidden; white-space: nowrap; transition: width 0.15s; }
+.sqbar__s { background: color-mix(in srgb, var(--pink) 30%, #fff); }
+.sqbar__c { background: color-mix(in srgb, var(--cyan) 30%, #fff); }
+
+/* вычисление по шагам */
+.calc { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.calc__row .m { font-size: 19px; }
+
+/* игры в задачах */
+.game { display: flex; flex-direction: column; gap: 10px; }
+.game__prompt { font-size: 19px; font-weight: 600; }
+.game__bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.figbox--game { max-width: 380px; }
+.hit { stroke: transparent; stroke-width: 22; cursor: pointer; stroke-linecap: round; }
+.hit:hover { stroke: rgba(209, 143, 0, 0.25); }
+.hit.is-ok { stroke: rgba(23, 163, 74, 0.35); }
+.hit.is-bad { stroke: rgba(226, 52, 104, 0.3); }
+
+/* решатель */
+.solver { display: flex; flex-direction: column; gap: 14px; }
+.solver__form { display: flex; flex-wrap: wrap; gap: 10px; }
+.solver__f { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.solver__in { min-width: 0; width: 90px; flex: none; }
+.solver__out p { margin: 0 0 6px; font-size: 15px; }
+
+/* тренажёры */
+.trainer { background: var(--panel); }
+.speed__q .m { font-size: 40px; }
+.speed__opts .option { text-align: center; font-size: 20px; padding: 14px; }
+.blitz__card .geo { max-width: 240px; margin: 0 auto; display: block; }
+
+/* лаборатория */
+.labtable { overflow-x: auto; }
+.labtable .vtable { width: 100%; font-size: 14px; }
+.labtable .vtable th, .labtable .vtable td { padding: 5px 6px; min-width: 0; }
+.chal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.chal__item { display: flex; gap: 10px; align-items: center; background: var(--panel-2); border-radius: 14px; padding: 12px 14px; font-size: 15px; border: 1px solid transparent; }
+.chal__box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); background: var(--bg); }
+.chal__item.is-done { border-color: rgba(23, 163, 74, 0.45); }
+.chal__item.is-done .chal__box { background: var(--green); border-color: var(--green); }
+
+/* главная и отчёт */
+.report { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font: 14px/1.5 var(--body); color: var(--text); margin-top: 12px; }
+.task__badge { text-transform: none; letter-spacing: 0; }
+
+.scroll-x { max-width: 100%; min-width: 0; }
+.pager .btn { white-space: normal; text-align: center; max-width: 100%; }
+.page-head__row > div { min-width: 0; }
+.page-head h1 { overflow-wrap: anywhere; hyphens: auto; }
+.split > *, .block > * { min-width: 0; }
+
+@media (max-width: 640px) {
+  .task__q .m, .theory .m, .callout .m { white-space: normal; }
+  .formula-bar .m { font-size: 22px; white-space: normal; }
+  .cell-in { width: 64px; }
+  .vtable--trig th, .vtable--trig td { min-width: 0; padding: 6px; }
+}
